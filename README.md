@@ -73,6 +73,14 @@ page section is a Prismic slice pairing its DOM with its own 3D scene.
 
 ---
 
+### [MongoDB User Group — talk](https://github.com/victor-hdgomes/palestra-mug-ia) · [deck](https://palestra-mug-ia.vercel.app)
+How companies actually use AI today, from the hiring funnel to the revenue line. Given at
+**Data & AI in Practice**, MUG Brasília. 56 slides as a self-contained web deck — no slide
+tool, just HTML, CSS and JS, with a live raffle built in and every figure carrying its source.
+`vanilla JS` `talk` `community`
+
+---
+
 **Also worth a look:** [Simulado AZ-104](https://github.com/victor-hdgomes/az-104) ([live](https://az-104-phi.vercel.app)) — 221-question Azure Administrator practice exam in Brazilian Portuguese, single page, zero dependencies.
 
 ---
