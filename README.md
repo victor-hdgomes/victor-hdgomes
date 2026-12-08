@@ -5,14 +5,13 @@
 Currently at **PowerComm**, on a platform used by Globo, B3, Azul, CNN, Dasa, C&A and Embraer — operating in **28+ countries**, reaching **600k+ employees monthly**.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/victor-hdgomes/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://react-portfolio-self-eta.vercel.app/)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:victor.hgomes2002@gmail.com)
 
 ---
 
 ## Featured Projects
 
-Everything below runs. Each one has a live demo and a README that explains how it is built.
+Each one has a README that explains how it is built, and most have a live demo you can click into.
 
 ### [Gestão ERP + CRM](https://github.com/victor-hdgomes/gestao-erp-crm) · [live](https://gestao-erp-crm.vercel.app)
 Business management system where ERP and CRM share one auth and one database. The
@@ -26,7 +25,7 @@ screenshot loop. Volunteers mark availability with **no account and nothing to i
 the coordinator assembles the month with the app suggesting who is owed a turn.
 `Next.js` `Supabase` `React Query` `next-intl` `Resend` `PostHog`
 
-### [Bookly](https://github.com/victor-hdgomes/bookly-frontend) · [live](https://bookly-frontend-pi.vercel.app)
+### [Bookly](https://github.com/victor-hdgomes/bookly-frontend)
 Two-sided appointment booking SaaS. Clients book through a four-step wizard; businesses
 manage staff, service groups, transactions and subscription billing. Session token stays
 in an httpOnly cookie, read server-side — never exposed to client JavaScript.
@@ -45,7 +44,7 @@ by frame from the scroll offset — wrapped in `gsap.context()` so React StrictM
 mount doesn't bake displaced values into the animation targets.
 `React Three Fiber` `three.js` `GSAP` `Vite` `Tailwind v4`
 
-### [Shape Tracker](https://github.com/victor-hdgomes/workout) · [live](https://workout-beryl-ten.vercel.app)
+### [Shape Tracker](https://github.com/victor-hdgomes/workout)
 Multi-user training and diet tracker. Each person builds their own editable plan and follows
 weight, bioimpedance and workout progress on charts.
 `Next.js 16` `Supabase` `Recharts` `next-intl`
