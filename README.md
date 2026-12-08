@@ -5,6 +5,7 @@
 Currently at **PowerComm**, on a platform used by Globo, B3, Azul, CNN, Dasa, C&A and Embraer — operating in **28+ countries**, reaching **600k+ employees monthly**.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/victor-hdgomes/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-website-five-kappa-76.vercel.app)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:victor.hgomes2002@gmail.com)
 
 ---
