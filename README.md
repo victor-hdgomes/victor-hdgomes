@@ -11,45 +11,68 @@ Currently at **PowerComm**, on a platform used by Globo, B3, Azul, CNN, Dasa, C&
 
 ## Featured Projects
 
-Each one has a README that explains how it is built, and most have a live demo you can click into.
+Each one has a README that explains how it is built, and most have a live demo.
 
 ### [Gestão ERP + CRM](https://github.com/victor-hdgomes/gestao-erp-crm) · [live](https://gestao-erp-crm.vercel.app)
-Business management system where ERP and CRM share one auth and one database. The
-architectural rule: **the ERP is the single source of financial truth** — the CRM reads
-contract and instalment figures, it never keeps a second set of books.
-`Next.js 16` `TypeScript (strict, no any)` `Prisma 7` `PostgreSQL` `Vitest` `dnd-kit`
 
-### [Altar Roster](https://github.com/victor-hdgomes/escala-acolitos) · [live](https://escala-acolitos-ruby.vercel.app)
-Scheduling for parish ministries, replacing the Google Form → spreadsheet → WhatsApp
-screenshot loop. Volunteers mark availability with **no account and nothing to install**;
-the coordinator assembles the month with the app suggesting who is owed a turn.
-`Next.js` `Supabase` `React Query` `next-intl` `Resend` `PostHog`
+Business management system in production: ERP (financials, sales, services) and CRM
+(Kanban) on one auth and one database, with payment collection running end to end
+without anyone typing a number in.
 
-### [Bookly](https://github.com/victor-hdgomes/bookly-frontend)
-Two-sided appointment booking SaaS. Clients book through a four-step wizard; businesses
-manage staff, service groups, transactions and subscription billing. Session token stays
-in an httpOnly cookie, read server-side — never exposed to client JavaScript.
-`Next.js` `TanStack Query` `Radix UI` `React Hook Form + Zod` `Google OAuth` `i18next`
+**The architectural rule:** the ERP is the single source of financial truth, and the
+boundary to everything else is the REST API — *never* the database. The automation
+layer runs on a separate VPS and cannot touch the ERP's PostgreSQL, so business rules
+(instalment sums, allocation balance, contract status) exist in exactly one place.
+What the UI refuses, the API refuses.
+
+```
+Vercel (Next.js app)  ·  Supabase (Postgres)  ·  Hostinger VPS (n8n + Evolution API)
+                                   │
+   customer pays → Mercado Pago webhook → n8n → ERP → WhatsApp confirmation
+```
+
+- **A payment becomes revenue only after the backend re-queries Mercado Pago and sees `approved`** — never because a notification arrived or the customer landed on a success URL. The webhook is a hint to go check, not a fact.
+- **Two independent anti-replay nets:** HMAC `x-signature` validation plus an `Idempotency-Key` header, and a unique index on `(externalProvider, externalId)` that answers `409`. Either one halts the flow *before* the customer is messaged, so the confirmation sends exactly once.
+- **Integration credentials are AES-256-GCM encrypted** under an infrastructure-held master key, stored as `v1.<iv>.<authTag>.<ciphertext>`, never returned whole by the API; the audit log records *that* a secret changed, never its contents.
+- **Leona Flow API:** Bearer tokens compared in constant time, 60 req/min, every call recorded with payload, response and retry count. Contract published at `/api/v1/openapi.json`.
+- 74 tests in Vitest — unit plus integration against a real PostgreSQL.
+
+`Next.js 16` `TypeScript (strict, no any)` `Prisma 7` `PostgreSQL` `n8n` `Mercado Pago` `Vitest` `dnd-kit`
 
 ### [Sala de Jogos](https://github.com/victor-hdgomes/game-night) · [live](https://game-night-plum-delta.vercel.app)
-Party games for one phone — plus an online mode where a room code and QR put everyone on
-their own device. Full match flow, configurable scoring, and state persisted so a reload
-never loses the scoreboard.
+Party games for one phone — plus an online mode where a room code and QR put everyone
+on their own device. Full match flow, configurable scoring, and state persisted so a
+reload never loses the scoreboard.
 `Next.js 16` `TypeScript` `shadcn/ui` `Tailwind v4` `realtime rooms`
 
-### [3D Scrolling Portfolio](https://github.com/victor-hdgomes/scrolling-animation) · [live](https://scrolling-animation-eight.vercel.app)
-A three-floor house that assembles itself as the page scrolls: the camera climbs while the
-office rotates and each floor slides into place. A paused GSAP timeline is scrubbed frame
-by frame from the scroll offset — wrapped in `gsap.context()` so React StrictMode's double
-mount doesn't bake displaced values into the animation targets.
-`React Three Fiber` `three.js` `GSAP` `Vite` `Tailwind v4`
-
 ### [Shape Tracker](https://github.com/victor-hdgomes/workout)
-Multi-user training and diet tracker. Each person builds their own editable plan and follows
-weight, bioimpedance and workout progress on charts.
+Multi-user training and diet tracker. Each person builds their own editable plan and
+follows weight, bioimpedance and workout progress on charts.
 `Next.js 16` `Supabase` `Recharts` `next-intl`
 
-**Also worth a look:** [Simulado AZ-104](https://github.com/victor-hdgomes/az-104) ([live](https://az-104-phi.vercel.app)) — 221-question Azure Administrator practice exam in Brazilian Portuguese, single page, zero dependencies · [Fizzi](https://github.com/victor-hdgomes/fizzi) ([live](https://fizzi-teal.vercel.app)) — 3D soda-can landing page, R3F + GSAP
+---
+
+## 3D & Motion on the Web
+
+Real-time WebGL in the browser — scroll-driven scenes, physics and GSAP choreography.
+
+### [3D Scrolling Portfolio](https://github.com/victor-hdgomes/scrolling-animation) · [live](https://scrolling-animation-eight.vercel.app)
+A three-floor house that assembles itself as the page scrolls: the camera climbs while
+the office rotates and each floor slides into place. A paused GSAP timeline is scrubbed
+frame by frame from the scroll offset — wrapped in `gsap.context()` so React
+StrictMode's double mount doesn't bake displaced values into the animation targets.
+`React Three Fiber` `three.js` `GSAP` `Vite` `Tailwind v4`
+
+### [Fizzi](https://github.com/victor-hdgomes/fizzi) · [live](https://fizzi-teal.vercel.app)
+A soda can as a real 3D object: it floats, tumbles, sky-dives across the page and
+changes flavour, all driven by scroll. One fixed `<Canvas>` serves the entire site
+through drei's `View` — a single WebGL context instead of one per section — and each
+page section is a Prismic slice pairing its DOM with its own 3D scene.
+`React Three Fiber` `three.js` `GSAP + ScrollTrigger` `Next.js` `Zustand` `Prismic`
+
+---
+
+**Also worth a look:** [Simulado AZ-104](https://github.com/victor-hdgomes/az-104) ([live](https://az-104-phi.vercel.app)) — 221-question Azure Administrator practice exam in Brazilian Portuguese, single page, zero dependencies.
 
 ---
 
