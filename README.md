@@ -5,7 +5,7 @@
 Currently at **PowerComm**, on a platform used by Globo, B3, Azul, CNN, Dasa, C&A and Embraer — operating in **28+ countries**, reaching **600k+ employees monthly**.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/victor-hdgomes/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-website-five-kappa-76.vercel.app)
+[![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://victor.vhtecnologia.tech)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:victor.hgomes2002@gmail.com)
 
 ---
@@ -14,7 +14,7 @@ Currently at **PowerComm**, on a platform used by Globo, B3, Azul, CNN, Dasa, C&
 
 Each one has a README that explains how it is built, and most have a live demo.
 
-### [Gestão ERP + CRM](https://github.com/victor-hdgomes/gestao-erp-crm) · [live](https://gestao-erp-crm.vercel.app)
+### [Gestão ERP + CRM](https://github.com/victor-hdgomes/gestao-erp-crm) · [live](https://erp.vhtecnologia.tech)
 
 Business management system in production: ERP (financials, sales, services) and CRM
 (Kanban) on one auth and one database, with payment collection running end to end
@@ -40,7 +40,7 @@ Vercel (Next.js app)  ·  Supabase (Postgres)  ·  Hostinger VPS (n8n + Evolutio
 
 `Next.js 16` `TypeScript (strict, no any)` `Prisma 7` `PostgreSQL` `n8n` `Mercado Pago` `Vitest` `dnd-kit`
 
-### [Sala de Jogos](https://github.com/victor-hdgomes/game-night) · [live](https://game-night-plum-delta.vercel.app)
+### [Sala de Jogos](https://github.com/victor-hdgomes/game-night) · [live](https://jogos.vhtecnologia.tech)
 Party games for one phone — plus an online mode where a room code and QR put everyone
 on their own device. Full match flow, configurable scoring, and state persisted so a
 reload never loses the scoreboard.
@@ -57,14 +57,14 @@ follows weight, bioimpedance and workout progress on charts.
 
 Real-time WebGL in the browser — scroll-driven scenes, physics and GSAP choreography.
 
-### [3D Scrolling Portfolio](https://github.com/victor-hdgomes/scrolling-animation) · [live](https://scrolling-animation-eight.vercel.app)
+### [3D Scrolling Portfolio](https://github.com/victor-hdgomes/scrolling-animation) · [live](https://3d.vhtecnologia.tech)
 A three-floor house that assembles itself as the page scrolls: the camera climbs while
 the office rotates and each floor slides into place. A paused GSAP timeline is scrubbed
 frame by frame from the scroll offset — wrapped in `gsap.context()` so React
 StrictMode's double mount doesn't bake displaced values into the animation targets.
 `React Three Fiber` `three.js` `GSAP` `Vite` `Tailwind v4`
 
-### [Fizzi](https://github.com/victor-hdgomes/fizzi) · [live](https://fizzi-teal.vercel.app)
+### [Fizzi](https://github.com/victor-hdgomes/fizzi) · [live](https://fizzi.vhtecnologia.tech)
 A soda can as a real 3D object: it floats, tumbles, sky-dives across the page and
 changes flavour, all driven by scroll. One fixed `<Canvas>` serves the entire site
 through drei's `View` — a single WebGL context instead of one per section — and each
@@ -73,7 +73,7 @@ page section is a Prismic slice pairing its DOM with its own 3D scene.
 
 ---
 
-### [MongoDB User Group — talk](https://github.com/victor-hdgomes/palestra-mug-ia) · [deck](https://palestra-mug-ia.vercel.app)
+### [MongoDB User Group — talk](https://github.com/victor-hdgomes/palestra-mug-ia) · [deck](https://mug.vhtecnologia.tech)
 How companies actually use AI today, from the hiring funnel to the revenue line. Given at
 **Data & AI in Practice**, MUG Brasília. 56 slides as a self-contained web deck — no slide
 tool, just HTML, CSS and JS, with a live raffle built in and every figure carrying its source.
@@ -81,7 +81,7 @@ tool, just HTML, CSS and JS, with a live raffle built in and every figure carryi
 
 ---
 
-**Also worth a look:** [Simulado AZ-104](https://github.com/victor-hdgomes/az-104) ([live](https://az-104-phi.vercel.app)) — 221-question Azure Administrator practice exam in Brazilian Portuguese, single page, zero dependencies.
+**Also worth a look:** [Simulado AZ-104](https://github.com/victor-hdgomes/az-104) ([live](https://az104.vhtecnologia.tech)) — 221-question Azure Administrator practice exam in Brazilian Portuguese, single page, zero dependencies.
 
 ---
 
